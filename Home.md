@@ -1,5 +1,50 @@
 Welcome to the alchemy-fsjs-fall-2019 wiki!
 
+##How to Solve Programming Problems:Common Mistakes:
+Improper Allocation of Time
+Diving into code right away and not spending upfront time to work on the problem.
+Not taking the time to understand the problem completely before trying to solve it.
+Trying to over solve a problem on the first iteration.
+
+** A Set Of Simple Steps:**
+Read the problem completely twice.Solve the problem manually with 3 sets of sample data.Optimize the manual steps.Write the manual steps as comments or pseudo-code.Replace the comments or pseudo-code with real code.Optimize the real code.As much as 70% of our time should be spent in steps 1-3.If a problem involves multiple large steps or is very complicated find a way to cut the problem directly in half and then follow the process above for each half.
+
+**Pretend Your Time is Worth ,000/Hour and You’ll Become 100x More Productive:**
+This article was a giant waste of time to read.  Telling people to act like their time is worth more makes people feel more hopeless when they can't afford to not be busy because we live in a shitty society directed by capitalism that values being busy, and forces people to constantly give of themselves so that few elites can live lives of luxury. If you have the kind of mindset that allows you to not do anything that is directly worthwhile to you, you're probably a rich sociopath that can afford not to do any everyday work and hasn't had to struggle through working multiple jobs, raising kids themselves, or maintain positive healthy relationships.  This reading was a ridiculous waste of my time.  Glad I only skimmed it's elitist bullshit.
+
+**How to think like a programmer — lessons in problem solving:**
+1. Understand: Break the porblem down so you can explain it in plain english
+2. Plan: Make a plan and follow it, but be willing to change when encountering a problem with your plan.
+3. Divide: Break the problem up into smaller more easily solved problems, solve those, and then connect the solutions together.
+4. Stuck: If you get stuck, debug, try to figure out where you went wrong.  Reassess, look at the problem from another perspective. Research, google around to find what others have done with your problem or similar problems.  Look for solutions to your small problems not your large problem.
+
+Practice These Steps Over and Over
+
+**5 Whys and 5 Hows:**
+What It Is:
+The five whys and five hows are used for drilling down into a problem and to develop the details of a solution to a problem.
+
+When to Use It:
+When we want to push a team investigating a problem to delve into more details of the root causes. Can be used with brainstorming and the solution-and-effect diagram to develop more details of a solution to a problem under consideration. Both methods are techniques to expand the horizon of a team searching for answers. These two techniques force a team to develop a better and more detailed understanding of a problem or solution.
+
+How to Use It:
+Draw a box at the top of a piece of flip chart paper and write down the problem or solution to be explored.
+Below the statement box draw five lines in descending order.
+Ask the “Why” or “How” question five times and write the answers on the lines drawn from number one to five.
+
+****Five whys of less vigorous exercise:****
+Too much TV and video games  Why?
+Few community-sponsored recreation programs  Why?
+No family recreational activities  Why?
+No safe play area  Why?
+Lack of resources  Why?
+Five hows of more vigorous exercise:Less TV and video games  How?
+More community-sponsored recreation programs  How?
+More family recreational activities  How?
+Safe play areas  How?
+Additional resources  How?
+
+
 ## Reading 01: Node Ecosystem
 
 In node module wrappers are used to contain functions in a module rather than being open in the global object. They can then be exported and used elsewhere. 
