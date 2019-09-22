@@ -98,6 +98,8 @@ In a **synchronous programming model**, things happen one at a time. When you ca
 
 An **asynchronous model** allows multiple things to happen at the same time.When you start an action, your program continues to run. When the action finishes, the program is informed and gets access to the result . 
 
+A **promise** is an asynchronousaction that may complete at some point and produce a value.  
+
 **Two rules for defining an error-first callback:**
 
 1. The first argument of the callback is reserved for an error object. If an error occurred, it will be returned by the first err argument.
