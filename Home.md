@@ -173,12 +173,14 @@ The biggest drawback is that even smaller change made in structure require modif
 For DB types: On a high-level, we can classify SQL databases as either open-source or close-sourced from commercial vendors. NoSQL databases can be classified on the basis of way of storing data as graph databases, key-value store databases, document store databases, column store database and XML databases.
 
 **SQL database examples: **
+
 MySql, Oracle, Sqlite, Postgres and MS-SQL. 
 
 **NoSQL database examples: **
+
 MongoDB, BigTable, Redis, RavenDb, Cassandra, Hbase, Neo4j and CouchDb  
 
-Reading 05 Linked Lists:
+## Reading 05 Linked Lists:
 
 A Linked List is a sequence of Nodes that are connected/linked to each other. The most defining feature of a Linked List is that each Node references the next Node in the link.
 
