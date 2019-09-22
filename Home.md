@@ -94,11 +94,15 @@ A stamp is a composable factory function that returns object instances based on 
 
 ## Reading 03: Async
 
+In a **synchronous programming model**, things happen one at a time. When you call a function that performs a long-running action, it returns only when the action has finished and it can return the result. This stops your program for the time the action takes. 
+
+An **asynchronous model** allows multiple things to happen at the same time.When you start an action, your program continues to run. When the action finishes, the program is informed and gets access to the result . 
+
 **Two rules for defining an error-first callback:**
 
-The first argument of the callback is reserved for an error object. If an error occurred, it will be returned by the first err argument.
+1. The first argument of the callback is reserved for an error object. If an error occurred, it will be returned by the first err argument.
 
-The second argument of the callback is reserved for any successful response data. If no error occurred, err will be set to null and any successful data will be returned in the second argument.
+2. The second argument of the callback is reserved for any successful response data. If no error occurred, err will be set to null and any successful data will be returned in the second argument.
 
 ## Reading 04: Data Modelling
 
