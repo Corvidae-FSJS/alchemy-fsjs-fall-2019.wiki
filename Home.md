@@ -99,6 +99,7 @@ In a **synchronous programming model**, things happen one at a time. When you ca
 An **asynchronous model** allows multiple things to happen at the same time.When you start an action, your program continues to run. When the action finishes, the program is informed and gets access to the result . 
 
 A **promise** is an asynchronousaction that may complete at some point and produce a value.  
+To get the result of a promise, you can use its then method. This registers a callback function to be called when the promise resolves and produces a value.You can add multiple callbacks to a single promise, and they will be called,even if you add them after the promise has already resolved (finished).But that’s not all the then method does. It returns another promise, which resolves to the value that the handler function returns or, if that returns a promise, waits for that promise and then resolves to its result.It is useful to think of promises as a device to move values into an asynchronous reality. A normal value is simply there. A promised value is a value that might already be there or might appear at some point in the future.   
 
 **Two rules for defining an error-first callback:**
 
