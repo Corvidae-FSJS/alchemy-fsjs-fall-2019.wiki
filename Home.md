@@ -347,8 +347,88 @@ You can create chainable route handlers for a route path by using app.route(). B
 express.Router
 Use the express.Router class to create modular, mountable route handlers. A Router instance is a complete middleware and routing system; for this reason, it is often referred to as a “mini-app”.
 
+## Reading 09 API Server:
 
 
+**router.param(name, callback)**
+Adds callback triggers to route parameters, where name is the name of the parameter and callback is the callback function. Although name is technically optional, using this method without it is deprecated starting with Express v4.11.0.
+
+**The parameters of the callback function are:**
+
+req, the request object.
+res, the response object.
+next, indicating the next middleware function.
+The value of the name parameter.
+The name of the parameter.
+router.param('user', function (req, res, next, id) {
+  // try to get the user details from the User model and attach it to the request object
+  User.find(id, function (err, user) {
+    if (err) {
+      next(err)
+    } else if (user) {
+      req.user = user
+      next()
+    } else {
+      next(new Error('failed to load user'))
+    }
+  })
+})
+Param callback functions are local to the router on which they are defined. They are not inherited by mounted apps or routers. Hence, param callbacks defined on router will be triggered only by route parameters defined on router routes.
+
+A param callback will be called only once in a request-response cycle, even if the parameter is matched in multiple routes.
+
+**Middleware**
+Middleware (also called pre and post hooks) are functions which are passed control during execution of asynchronous functions. Middleware is specified on the schema level and is useful for writing plugins.
+
+**Types of Middleware**
+Mongoose has 4 types of middleware: document middleware, model middleware, aggregate middleware, and query middleware.
+
+**Document middleware** is supported for the following document functions. In document middleware functions, this refers to the document.
+
+validate
+save
+remove
+init (note: init hooks are synchronous)
+
+**Query middleware **is supported for the following Model and Query functions. In query middleware functions, this refers to the query.
+
+count
+deleteMany
+deleteOne
+find
+findOne
+findOneAndDelete
+findOneAndRemove
+findOneAndUpdate
+remove
+update
+updateOne
+updateMany
+
+**Aggregate middleware** is for MyModel.aggregate(). Aggregate middleware executes when you call exec() on an aggregate object. In aggregate middleware, this refers to the aggregation object.
+
+**aggregate**
+Model middleware is supported for the following model functions. In model middleware functions, this refers to the model.
+
+**insertMany**
+All middleware types support pre and post hooks. 
+
+**Pre**
+Pre middleware functions are executed one after another, when each middleware calls next.
+
+**Post middleware**
+post middleware are executed after the hooked method and all of its pre middleware have completed.
+
+**Asynchronous Post Hooks**
+If your post hook function takes at least 2 parameters, mongoose will assume the second parameter is a next() function that you will call to trigger the next middleware in the sequence.
+
+**Define Middleware Before Compiling Models**
+Calling pre() or post() after compiling a model does not work in Mongoose in general.
+
+**Error Handling Middleware**
+Middleware execution normally stops the first time a piece of middleware calls next() with an error. However, there is a special kind of post middleware called "error handling middleware" that executes specifically when an error occurs. Error handling middleware is useful for reporting errors and making error messages more readable.
+
+Error handling middleware is defined as middleware that takes one extra parameter: the 'error' that occurred as the first parameter to the function. Error handling middleware can then transform the error however you want.
 
 
 
