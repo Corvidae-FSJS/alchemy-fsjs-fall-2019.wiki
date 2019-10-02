@@ -431,7 +431,7 @@ Middleware execution normally stops the first time a piece of middleware calls n
 Error handling middleware is defined as middleware that takes one extra parameter: the 'error' that occurred as the first parameter to the function. Error handling middleware can then transform the error however you want.
 
 
-## Reading 13 Part 1
+## Reading 13 Part 1 Authentication
 
 HTTP Basic authentication (BA) implementation is the simplest technique for enforcing access controls to web resources because it does not require cookies, session identifiers, or login pages; rather, HTTP Basic authentication uses standard fields in the HTTP header, removing the need for handshakes.
 
@@ -461,7 +461,7 @@ The resulting string is encoded using a variant of Base64.
 The authorization method and a space (e.g. "Basic ") is then prepended to the encoded string.
 
 
-## Reading 13 Part 2
+## Reading 13 Part 2 Bearer Authorization
 
 What is JSON Web Token?
 JSON Web Token (JWT) is an open standard that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. This information can be verified and trusted because it is digitally signed. JWTs can be signed using a secret (with the HMAC algorithm) or a public/private key pair using RSA or ECDSA.
