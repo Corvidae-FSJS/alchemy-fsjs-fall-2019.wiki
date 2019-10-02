@@ -431,6 +431,37 @@ Middleware execution normally stops the first time a piece of middleware calls n
 Error handling middleware is defined as middleware that takes one extra parameter: the 'error' that occurred as the first parameter to the function. Error handling middleware can then transform the error however you want.
 
 
+## Reading 13 Part 1
+
+HTTP Basic authentication (BA) implementation is the simplest technique for enforcing access controls to web resources because it does not require cookies, session identifiers, or login pages; rather, HTTP Basic authentication uses standard fields in the HTTP header, removing the need for handshakes.
+
+Basic access authentication is a method for an HTTP user agent to provide a user name and password when making a request. In basic HTTP authentication, a request contains a header field in the form of Authorization: Basic <credentials>, where credentials is the base64 encoding of id and password joined by a single colon :.
+
+
+Security
+
+The BA mechanism provides no confidentiality protection for the transmitted credentials. They are merely encoded with Base64 in transit, but not encrypted or hashed in any way. Therefore, Basic Authentication is typically used in conjunction with HTTPS to provide confidentiality.
+
+Because the BA field has to be sent in the header of each HTTP request, the web browser needs to cache credentials for a reasonable period of time to avoid constantly prompting the user for their username and password.
+
+
+Protocol
+
+Server side	
+When the server wants the user agent to authenticate itself towards the server, the server must respond appropriately to unauthenticated requests.
+
+To unauthenticated requests, the server should return a response whose header contains a HTTP 401 Unauthorized status and a WWW-Authenticate field.
+
+Client side:
+When the user agent wants to send authentication credentials to the server, it may use the Authorization field.
+
+The Authorization field is constructed as follows:
+The username and password are combined with a single colon (:). This means that the username itself cannot contain a colon. The resulting string is encoded into an octet sequence. The character set to use for this encoding is by default unspecified, as long as it is compatible with US-ASCII, but the server may suggest use of UTF-8 by sending the charset parameter. 
+The resulting string is encoded using a variant of Base64. 
+The authorization method and a space (e.g. "Basic ") is then prepended to the encoded string.
+
+
+
 
 
 
