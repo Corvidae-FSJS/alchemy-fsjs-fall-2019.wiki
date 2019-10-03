@@ -503,8 +503,50 @@ In authentication, when the user successfully logs in using their credentials, a
 You also should not store sensitive session data in browser storage due to lack of security.
 
 
+## Reading 14: Access Control
+
+Role-based access control (RBAC)
+RBAC is the idea of assigning system access to users based on their role in an organization. It's important to remember that not every employee needs a starring role.
+
+RBAC is nothing more than the idea of assigning system access to users based on their role within an organization. The system needs of a given workforce are analyzed, with users grouped into roles based on common job responsibilities and system access needs. Access is then assigned to each person based strictly on their role assignment. With tight adherence to access requirements established for each role, access management becomes much easier.
 
 
+With the proper implementation of RBAC, the assignment of access rights becomes systematic and repeatable. Further, it is much easier to audit user rights, and to correct any issues identified.
+
+RBAC may sound intimidating, but it can in reality be easy to implement, and will make the ongoing management of access rights much easier and more secure.
+
+
+There are some alternatives for/variations of RBAC, including:
+
+Access control lists (ACL) — An ACL is a means of defining access rights by a given user or user group, to a specific object, such as a document.  As a simple example, an ACL could be used to allow users from one department to make changes to a document, while only allowing users from other departments to read the document.
+
+Attribute-based access control (ABAC) — ABAC, sometimes known as policy-based access control, can use a variety of attributes, including user department, time of day, location of access, type of access required, etc. to determine whether a user’s access request should be granted.
+
+Both of these options provide additional granularity of controls beyond the basic concept of RBAC, but can also greatly expand the effort required to create and maintain the necessary permissions.  RBAC arguably offers a more simplified and manageable approach, given that the privileges of a user in a given position are granted with a simple effort, to all others in the same role.  These methods can, however, be used in tandem to increase control.
+
+
+Three primary rules are defined for RBAC:
+
+Role assignment: A subject can exercise a permission only if the subject has selected or been assigned a role.
+Role authorization: A subject's active role must be authorized for the subject. With rule 1 above, this rule ensures that users can take on only roles for which they are authorized.
+Permission authorization: A subject can exercise a permission only if the permission is authorized for the subject's active role. With rules 1 and 2, this rule ensures that users can exercise only permissions for which they are authorized.
+
+
+When defining an RBAC model, the following conventions are useful:
+
+S = Subject = A person or automated agent
+R = Role = Job function or title which defines an authority level
+P = Permissions = An approval of a mode of access to a resource
+SE = Session = A mapping involving S, R and/or P
+SA = Subject Assignment
+PA = Permission Assignment
+RH = Partially ordered Role Hierarchy. RH can also be written: ≥ (The notation: x ≥ y means that x inherits the permissions of y.)
+A subject can have multiple roles.
+A role can have multiple subjects.
+A role can have many permissions.
+A permission can be assigned to many roles.
+An operation can be assigned to many permissions.
+A permission can be assigned to many operations.
 
 
 
