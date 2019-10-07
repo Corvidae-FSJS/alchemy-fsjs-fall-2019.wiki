@@ -549,6 +549,36 @@ An operation can be assigned to many permissions.
 A permission can be assigned to many operations.
 
 
+## Reading 16 Mongo Aggregation Pipelines:
+
+The aggregation pipeline is a framework for data aggregation modeled on the concept of data processing pipelines. Documents enter a multi-stage pipeline that transforms the documents into aggregated results. For example:
+
+db.orders.aggregate([
+   { $match: { status: "A" } },
+   { $group: { _id: "$cust_id", total: { $sum: "$amount" } } }
+])
+
+
+First Stage: The $match stage filters the documents by the status field and passes to the next stage those documents that have status equal to "A".
+
+Second Stage: The $group stage groups the documents by the cust_id field to calculate the sum of the amount for each unique cust_id.
+
+**Pipeline**
+The MongoDB aggregation pipeline consists of stages. Each stage transforms the documents as they pass through the pipeline. Pipeline stages do not need to produce one output document for every input document; e.g., some stages may generate new documents or filter out documents.
+
+**Pipeline Expressions**
+Some pipeline stages take a pipeline expression as the operand. Pipeline expressions specify the transformation to apply to the input documents. Expressions have a document structure and can contain other expression.
+
+Pipeline expressions can only operate on the current document in the pipeline and cannot refer to data from other documents: expression operations provide in-memory transformation of documents.
+
+Generally, expressions are stateless and are only evaluated when seen by the aggregation process with one exception: accumulator expressions.
+
+The accumulators, used in the $group stage, maintain their state (e.g. totals, maximums, minimums, and related data) as documents progress through the pipeline
+
+
+
+
+
 
 
 
