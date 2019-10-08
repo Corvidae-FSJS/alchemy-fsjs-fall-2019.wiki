@@ -576,6 +576,58 @@ Generally, expressions are stateless and are only evaluated when seen by the agg
 The accumulators, used in the $group stage, maintain their state (e.g. totals, maximums, minimums, and related data) as documents progress through the pipeline
 
 
+## Reading 17 CLI with Inquirer:
+
+
+Commander parses process.argv and gives very easy interface to work with. If you check documentation here at https://github.com/tj/commander.js, there are many flavors using which you can construct a CLI command. For our use case, we are using Command-specific options (https://github.com/tj/commander.js/#command-specific-options) flavor.
+
+
+const program = require('commander');
+
+// import function to list coffee menu
+const list = require('../lib/list');
+
+/*******************************************/
+
+// Print coffee drinks menu
+// $ coffee-shop list
+// $ coffee-shop ls
+program
+    .command('list') // sub-command name
+    .alias('ls') // alternative sub-command is `al`
+    .description('List coffee menu') // command description
+
+    // function to execute when command is uses
+    .action(function () {
+        list();
+    });
+
+
+// allow commander to parse `process.argv`
+program.parse(process.argv);
+Inquirer will eliminate implementation of all command arguments from Commander and take responsibility on its own by asking user inputs in interactive questions.
+
+Let’s create a simple Inquirer program to see how it works. Basically, Inquirer accepts a list of questions. A question has name (variable name), description or message to present while asking question, type of question (yes/no or list choice or other) and other data. Let’s modify index.js to implement a simple example.
+
+
+const inquirer = require('inquirer');
+const values = require('../lib/values');
+
+const questions = [
+    { type: 'list', name: 'coffeType', message: 'Choose coffee type', choices: values.typesPlain },
+    { type: 'list', name: 'sugarLevel', message: 'Choose your sugar level', choices: values.sugarPlain },
+    { type: 'confirm', name: 'decaf', message: 'Do you prefer your coffee to be decaf?', default: false },
+    { type: 'confirm', name: 'cold', message: 'Do you prefer your coffee to be cold?', default: false },
+    { type: 'list', name: 'servedIn', message: 'How do you prefer your coffee to be served in', choices: values.servedIn },
+    { type: 'confirm', name: 'stirrer', message: 'Do you prefer your coffee with a stirrer?', default: true },
+];
+
+inquirer
+    .prompt(questions)
+    .then(function (answers) {
+        console.log(answers);
+    })
+
 
 
 
