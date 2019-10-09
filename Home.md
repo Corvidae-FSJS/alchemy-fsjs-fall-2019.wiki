@@ -1,6 +1,6 @@
 Welcome to the alchemy-fsjs-fall-2019 wiki!
 
-## Prep: engineering Topics
+## Prep: Engineering Topics
 ##**How to Solve Programming Problems:**
 
 Common Mistakes:
@@ -649,6 +649,104 @@ Object Oriented Programming + Event-Driven Programming
 The last thing I want to touch on here is the combination of the Object Oriented and Event-driven programming paradigms. These two make for a very valuable combination in a wide variety of situations and I think it can be beneficial to understand and conceptualize why.
 
 The Object Oriented approach promotes the idea that all behavior of an individual unit (or object) be handled from code within that unit. Using this approach, applications are built with many different units that all speak to and interact with each other.
+
+
+## Reading 18 Part 2: Socket.io:
+
+WebSocket is a computer communications protocol, providing full-duplex communication channels over a single TCP connection. 
+
+The WebSocket protocol enables interaction between a web browser (or other client application) and a web server with lower overhead than half-duplex alternatives such as HTTP polling, facilitating real-time data transfer from and to the server. This is made possible by providing a standardized way for the server to send content to the client without being first requested by the client, and allowing messages to be passed back and forth while keeping the connection open. In this way, a two-way ongoing conversation can take place between the client and the server. The communications are done over TCP port number 80 (or 443 in the case of TLS-encrypted connections), which is of benefit for those environments which block non-web Internet connections using a firewall. 
+
+Socket.IO is a JavaScript library for real-time web applications. It enables real-time, bi-directional communication between web clients and servers. It has two parts: a client-side library that runs in the browser, and a server-side library for node.js. Both components have an identical API.
+
+Difference Between WebSocket vs Socket.io
+WebSocket :
+It is the communication Protocol which provides bidirectional communication between the Client and the Server over a TCP connection, WebSocket remains open all the time so they allow the real-time data transfer. When clients trigger the request to the Server it does not close the connection on receiving the response, it rather persists and waits for Client or server to terminate the request.
+
+Key features of WebSocket :
+WebSocket helps in real-time communication between the Client and the web server.
+This protocol helps in transforming to cross-platform in a real time world between the server and the client.
+This also enables the business around the world for real-time web application to enhance and to increase the feasibility.
+The major advantage it stands over an HTTP connection that it provides full duplex communication.
+
+WebSocket vs Socket.io
+
+Difference Between WebSocket vs Socket.io
+WebSocket :
+It is the communication Protocol which provides bidirectional communication between the Client and the Server over a TCP connection, WebSocket remains open all the time so they allow the real-time data transfer. When clients trigger the request to the Server it does not close the connection on receiving the response, it rather persists and waits for Client or server to terminate the request.
+
+Key features of WebSocket :
+WebSocket helps in real-time communication between the Client and the web server.
+This protocol helps in transforming to cross-platform in a real time world between the server and the client.
+This also enables the business around the world for real-time web application to enhance and to increase the feasibility.
+The major advantage it stands over an HTTP connection that it provides full duplex communication.
+WebSocket protocol schema :
+WebSocket protocol schema
+
+Watch our Demo Courses and Videos
+
+Valuation, Hadoop, Excel, Mobile Apps, Web Development & many more.
+
+Why do we need WebSocket:
+It provides the full duplex communication which helps in persisting the connection established between the Client and the Web Server.
+It also lives up to the standards and provides the accuracy and efficiency stream events to and from with negligible latency.
+WebSocket removes the overhead and reduce complexity.
+It makes real-time communication effortless and efficient.
+Socket.IO:
+It is a library which enables real-time and full duplex communication between the Client and the Web servers. It uses the WebSocket protocol to provide the interface. Generally, it is divided into two parts, both WebSocket vs Socket.io are event-driven libraries
+
+Client Side: it is the library that runs inside the browser
+Server Side: It is the library for Node.js
+Key features of Socket.IO:
+It helps in broadcasting to multiple sockets at a time and handles the connection transparently.
+It works on all platform, server or device ensuring the equality, reliability, and speed.
+It automatically upgrades the requirement to WebSocket if needed.
+It is a custom real-time transport protocol implementation on top of other protocols.
+It requires both libraries to be used Client side as well as a server-side library.
+IO works on work-based events. there are some reserved events which can be accessed using the Socket on server side like Connect, message, Disconnect, Ping and Reconnect.
+There are some Client based reserved events like Connect, connect- error, connect-timeout and Reconnect etc.
+Why do we need Socket.IO:
+I handle all the degradation of your technical alternatives to get full duplex communication in real time.
+It also handles the various support level and the inconsistencies from the browser.
+It also gives the additional feature room support for basic publish infrastructure and thinks like automatic reconnect.
+Currently, AFAIK is the most used one and easier to help with vanilla web sockets.
+Head To Head Comparison Between WebSocket vs Socket.io (Infographics)
+Below is the top 5 comparison of WebSocket vs Socket.io:WebSockets vs Socket.io Infographics
+
+Key Differences between WebSocket vs socket.io
+Both WebSocket vs Socket.io are popular choices in the market; let us discuss some of the major Difference Between WebSocket vs Socket.io:
+
+It provides the Connection over TCP while Socket.io is a library to abstract the WebSocket connections.
+WebSocket doesn’t have fallback options while Socket.io supports fallback.
+WebSocket is technology while Socket.io is a library for WebSockets.
+WebSocket vs Socket.io Comparison Table
+Below is the topmost comparison between WebSocket vs Socket.io:
+
+S. No.	WebSocket	Socket.io
+1	It is the protocol which is established over the TCP connection	 It is the library to work with WebSocket
+2	It provides full duplex communication on TCP connections.	Provides the event-based communication between browser and server.
+3	Proxy and load balancer is not supported in WebSocket.	A connection can be established in the presence of proxies and load balancers.
+4.	It doesn’t support broadcasting.	It supports broadcasting.
+5.	It doesn’t have a fallback option.	It supports fallback options.
+Conclusion – WebSocket vs Socket.io
+This is all about the WebSocket vs Socket.io. There is not much theoretically to learn about these topics. You have to be practical for that. Basically, WebSocket is a browser inherited technology the more you code the more you will learn.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
